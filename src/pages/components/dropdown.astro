@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Dropdown</span></p>
+    <h1 class="ds-page-title">Dropdown</h1>
+    <p class="ds-page-description">제한된 공간 속에서 사용자의 인터랙션을 통해 숨겨진 다량의 선택지나 명령 목록을 하단 레이어로 확장하여 펼쳐주고, 그중 하나의 옵션을 안전하게 선택하거나 특정 기능을 실행할 수 있도록 유도하는 컨텍스트 기반의 오버레이 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

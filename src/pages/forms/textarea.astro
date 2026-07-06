@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>폼</span> &gt; <span class="ds-current">Textarea</span></p>
+    <h1 class="ds-page-title">Textarea</h1>
+    <p class="ds-page-description">문의 내용, 리뷰, 상세 소개글과 같이 정해진 서식 없이 다량의 문장이나 줄 바꿈(Enter)이 포함된 장문의 텍스트 데이터를 사용자가 자유롭게 입력하고 편집할 수 있도록 확장된 다행(Multi-line) 입력 영역 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

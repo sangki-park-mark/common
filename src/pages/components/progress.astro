@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Progress</span></p>
+    <h1 class="ds-page-title">Progress</h1>
+    <p class="ds-page-description">데이터 로딩, 파일 업로드, 시스템 처리 등 백그라운드 작업의 현재 진행 상태나 단계를 시각적인 트랙과 게이지를 통해 전달함으로써, 사용자가 대기 시간을 예측하고 시스템이 정상적으로 작동 중임을 인지하도록 돕는 상태 피드백 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

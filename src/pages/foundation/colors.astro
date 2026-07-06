@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>파운데이션</span> &gt; <span class="ds-current">Colors</span></p>
+    <h1 class="ds-page-title">Colors</h1>
+    <p class="ds-page-description">브랜드 고유의 감성을 전달하고 UI의 기능과 상태를 정의하는 색상 체계입니다. 주색(Primary), 보조색(Secondary), 배경색 및 상태별 컬러 가이드가 포함되어 있습니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

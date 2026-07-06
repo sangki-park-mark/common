@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>폼</span> &gt; <span class="ds-current">Radio</span></p>
+    <h1 class="ds-page-title">Radio</h1>
+    <p class="ds-page-description">동일한 그룹 내에서 서로 배타적인 관계에 있는 복수의 선택지 목록 중, 사용자가 반드시 단 하나의 옵션만을 명확하게 선택(Single-select)할 수 있도록 강제하며, 다른 항목을 선택하면 기존의 선택이 자동으로 취소되는 상호배제형 입력 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

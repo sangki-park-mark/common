@@ -1,0 +1,38 @@
+@use 'sass:map';
+@use '../tokens' as *;
+
+@function font-size($key) {
+  $size-palette: map.get($typo-palette, "size");
+
+  @if not map.has-key($size-palette, $key) {
+    @error "❌ [FontSize Error]: '#{$key}'은(는) 존재하지 않는 폰트 사이즈 토큰입니다. (가능한 키: 2xs, xs, sm, lg, xl, 2xl, 3xl)";
+  }
+
+  @return map.get($size-palette, $key);
+}
+
+@function font-weight($key) {
+  $weight-palette: map.get($typo-palette, "weight");
+
+  @if not map.has-key($weight-palette, $key) {
+    @error "❌ [FontWeight Error]: '#{$key}'은(는) 존재하지 않는 폰트 사이즈 토큰입니다. (가능한 키: regular, medium, semibold)";
+  }
+
+  @return map.get($weight-palette, $key);
+}
+
+@function line-height($key) {
+  $line-palette: map.get($typo-palette, "line-height");
+
+  @if not map.has-key($line-palette, $key) {
+    @error "❌ [LineHeight Error]: '#{$key}'은(는) 존재하지 않는 폰트 사이즈 토큰입니다. (가능한 키: 2xs, xs, sm, lg, xl, 2xl, 3xl)";
+  }
+
+  @return map.get($typo-palette, $key);
+}
+
+@mixin typo($size, $weight: "regular") {
+  font-weight: font-weight($weight);
+  font-size: font-size($size);
+  line-height: line-height($size);
+}

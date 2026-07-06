@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Tooltip</span></p>
+    <h1 class="ds-page-title">Tooltip</h1>
+    <p class="ds-page-description">특정 요소에 마우스 커서를 올리거나(Hover) 포커스를 맞추었을 때, 기존 화면 레이아웃의 구조를 해치지 않으면서 해당 요소에 대한 부연 설명, 기능 정의, 혹은 간결한 맥락적 힌트를 일시적으로 띄워 정보를 보완하는 팝업형 오버레이 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

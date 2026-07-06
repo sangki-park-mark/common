@@ -1,0 +1,9 @@
+@use 'sass:map';
+@use '../tokens' as *;
+
+@function palette($palette, $step: null) {
+  @if $step == null {
+    @return map.get(map.get($color-palette, "base"), $palette);
+  }
+  @return map.get(map.get($color-palette, $palette), "#{$step}");
+}

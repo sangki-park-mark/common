@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>폼</span> &gt; <span class="ds-current">Form Field</span></p>
+    <h1 class="ds-page-title">Form Field</h1>
+    <p class="ds-page-description">레이블(Label), 텍스트 입력창(Input), 헬퍼 텍스트(Helper Text), 에러 메시지(Error Message) 등의 하위 요소들을 하나의 논리적 단위로 결합하여, 사용자로부터 정형화된 데이터를 안전하게 입력받고 실시간 유효성을 검증하는 구조화된 양식 제어 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

@@ -1,0 +1,30 @@
+$font-family-base: "Poppins", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+
+$typo-palette: (
+  "weight": (
+    "regular":  400,
+    "medium":   500,
+    "semibold": 600,
+  ),
+  "size": (
+    "2xs": 8px,
+    "xs":  10px,
+    "sm":  12px,
+    "md":  14px,
+    "lg":  16px,
+    "xl":  18px,
+    "2xl": 20px,
+    "3xl": 24px
+  ),
+  "line-height": (
+    "normal": 1.4,
+    "2xs": 12px,
+    "xs":  14px,
+    "sm":  16px,
+    "md":  20px,
+    "lg":  24px,
+    "xl":  26px,
+    "2xl": 28px,
+    "3xl": 34px
+  )
+);

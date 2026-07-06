@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Accordion</span></p>
+    <h1 class="ds-page-title">Accordion</h1>
+    <p class="ds-page-description">콘텐츠를 카테고리별로 접고 펼칠 수 있도록 지원하여 페이지 스크롤을 줄이고 필요한 정보만 선택적으로 열람하게 돕는 인터랙션 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

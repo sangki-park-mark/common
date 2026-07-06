@@ -1,0 +1,25 @@
+$theme-schema-light: (
+  "50":  palette("gray", 50),
+  "100": palette("gray", 100),
+  "200": palette("gray", 200),
+  "300": palette("gray", 300),
+  "400": palette("gray", 400),
+  "500": palette("gray", 500),
+  "600": palette("gray", 600),
+  "700": palette("gray", 700),
+  "800": palette("gray", 800),
+  "900": palette("gray", 900)
+);
+
+$theme-schema-dark: (
+  "50":  palette("gray", 900),
+  "100": palette("gray", 800),
+  "200": palette("gray", 700),
+  "300": palette("gray", 600),
+  "400": palette("gray", 500),
+  "500": palette("gray", 400),
+  "600": palette("gray", 300),
+  "700": palette("gray", 200),
+  "800": palette("gray", 100),
+  "900": palette("gray", 50)
+);

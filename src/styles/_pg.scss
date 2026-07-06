@@ -1,0 +1,94 @@
+$base: ".pg";
+
+/* Play Ground */
+#{$base} {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+  width: 100%;
+
+  &-top {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+  }
+
+  &-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    min-height: 240px;
+    background-color: #f8fafc;
+  }
+
+  &-ctrl {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    width: 320px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    &-field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-sizing: border-box;
+
+      #{$base}-field {
+        &-label {
+          font-size: 12px;
+          font-weight: 600;
+          color: #475569;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        &-options {
+          appearance: none;
+          display: flex;
+          align-items: center;
+          padding: 0 36px 0 12px;
+          border: 1px solid #cbd5e1;
+          border-radius: 6px;
+          width: 100%;
+          height: 36px;
+          background-color: #ffffff;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 12px center;
+          background-size: 16px;
+          font-size: 14px;
+          color: #0f172a;
+          outline: none;
+          cursor: pointer;
+
+          &:hover {
+            border-color: #94a3b8;
+          }
+        }
+      }
+    }
+  }
+
+  &-snippet {
+    overflow-x: auto;
+    padding: 16px 20px;
+    border-radius: 8px;
+    width: 100%;
+    background-color: #0f172a;
+    font-family: 'Fira Code', Consolas, Monaco, monospace;
+    font-size: 14px;
+    color: #38bdf8;
+    line-height: 1.5;
+  }
+}

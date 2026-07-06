@@ -1,0 +1,16 @@
+@use 'sass:map';
+@use '../config' as *;
+@use '../tokens/theme' as *;
+@use '../tokens/components' as *;
+
+:root {
+  @each $step, $value in $theme-schema-light {
+    --#{$prefix}color-theme-#{$step}: #{$value};
+  }
+
+  @each $group, $tokens in $component-schema-light {
+    @each $type, $value in $tokens {
+      --#{$prefix}color-#{$group}-#{$type}: #{$value};
+    }
+  }
+}

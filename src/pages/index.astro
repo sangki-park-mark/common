@@ -1,0 +1,19 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>  
+  <main id="main">
+    <section class="hero">
+      <h2>기존 마크업 유지 및 Astro 마이그레이션 완료</h2>
+      <p>오오오</p>
+    </section>
+  </main>
+</DefaultLayout>
+
+<fragment slot="resources-body"></fragment>

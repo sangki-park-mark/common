@@ -1,0 +1,72 @@
+---
+const { pathname } = Astro.url;
+const currentPath = pathname.replace(/\/$/, '');
+
+const sidebarMenus = [
+  { 
+    "title": "파운데이션", 
+    "links": [
+      { "name": "Colors", "url": "/foundation/colors" },
+      { "name": "Typography", "url": "/foundation/typography" },
+    ]
+  },
+  { 
+    "title": "컴포넌트", 
+    "links": [
+      { "name": "Accordion", "url": "/components/accordion" },
+      { "name": "Avatar", "url": "/components/avatar" },
+      { "name": "Badge", "url": "/components/badge" },
+      { "name": "Breadcrumb", "url": "/components/breadcrumb" },
+      { "name": "Button", "url": "/components/button" },
+      { "name": "Chip", "url": "/components/chip" },
+      { "name": "dropdown", "url": "/components/dropdown" },
+      { "name": "Progress", "url": "/components/progress" },
+      { "name": "Snackbar", "url": "/components/snackbar" },
+      { "name": "Tab", "url": "/components/tab" },
+      { "name": "tooltip", "url": "/components/tooltip" },
+    ]
+  },
+  { 
+    "title": "폼", 
+    "links": [
+      { "name": "Checkbox", "url": "/forms/checkbox" },
+      { "name": "Form Field", "url": "/forms/form-field" },
+      { "name": "Radio", "url": "/forms/radio" },
+      { "name": "Select", "url": "/forms/select" },
+      { "name": "Switch", "url": "/forms/switch" },
+      { "name": "Textarea", "url": "/forms/textarea" },
+    ]
+  }
+];
+---
+
+<aside class="ds-app-aside">
+  <nav class="ds-sidebar-nav">
+    <ul class="ds-sidebar-menu-list">
+      {sidebarMenus.map((group) => {
+        const isGroupActive = group.links.some((link) => link.url.replace(/\/$/, '') === currentPath);
+
+        return (
+          <li class:list={['ds-sidebar-menu-item', { 'is-active': isGroupActive }]}>
+            <button type="button" class="ds-sidebar-menu-trigger">{group.title}</button>
+            <nav class="ds-sidebar-submenu">
+              <ul class="ds-sidebar-submenu-list">
+                {group.links.map((link) => {
+                  const isCurrent = link.url.replace(/\/$/, '') === currentPath;
+
+                  return (
+                    <li class="ds-sidebar-submenu-item">
+                      <a href={link.url} class:list={['ds-sidebar-submenu-link', { 'is-current': isCurrent }]}>
+                        {link.name}
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </nav>
+          </li>
+        )
+      })}
+    </ul>
+  </nav>
+</aside>

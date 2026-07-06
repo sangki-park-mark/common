@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Tab</span></p>
+    <h1 class="ds-page-title">Tab</h1>
+    <p class="ds-page-description">동일한 맥락 안에서 연관된 독립적 콘텐츠들을 논리적인 그룹으로 분할하고, 사용자가 화면 전체를 이동하지 않고도 상단의 레이블 버튼을 전환하여 원하는 정보 영역을 효율적으로 탐색하고 교체해 볼 수 있도록 돕는 보기 제어 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

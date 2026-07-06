@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Avatar</span></p>
+    <h1 class="ds-page-title">Avatar</h1>
+    <p class="ds-page-description">프로필 사진이나 이름을 요약한 플레이스홀더를 사용하여 사용자의 실체나 상태를 작고 효율적인 원형/사각형 형태로 시각화하는 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

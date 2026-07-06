@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>폼</span> &gt; <span class="ds-current">Switch</span></p>
+    <h1 class="ds-page-title">Switch</h1>
+    <p class="ds-page-description">시스템의 특정 기능이나 설정을 '켬(On)' 또는 '끔(Off)'의 상태로 즉각 전환하는 요소로, 현실 세계의 물리적인 전원 스위치를 모티브로 하여 별도의 제출(Submit) 과정 없이 변경 사항을 실시간으로 동기화하여 반영하는 직관적인 제어 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

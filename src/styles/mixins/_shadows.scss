@@ -1,0 +1,13 @@
+@use 'sass:map';
+@use "sass:string";
+@use '../tokens' as *;
+
+@function shadow($level) {
+  $key: string.to-lower-case("#{$level}");
+
+  @if not map.has-key($shadow-palette, $key) {
+    @error "❌ [Shadow Error]: '#{$level}'은(는) 존재하지 않는 그림자 토큰입니다. (가능한 키: xs, sm, md, lg, xl, xxl)";
+  }
+  
+  @return map.get($shadow-palette, $key);
+}

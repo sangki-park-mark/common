@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Breadcrumb</span></p>
+    <h1 class="ds-page-title">Breadcrumb</h1>
+    <p class="ds-page-description">웹 사이트나 애플리케이션의 복잡한 정보 구조 속에서 사용자의 현재 위치를 상위 계층 구조와 연계하여 나열하고, 이전 단계로의 손쉬운 탐색 및 이동 경로를 제공하는 선형 네비게이션 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

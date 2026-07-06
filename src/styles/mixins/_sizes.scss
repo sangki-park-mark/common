@@ -1,0 +1,23 @@
+@use 'sass:map';
+@use "sass:string";
+@use '../tokens' as *;
+
+@function space($level) {
+  $key: string.to-lower-case("#{$level}");
+  
+  @if not map.has-key($size-palette, $key) {
+    @error "❌ [Size Error]: '#{$level}'은(는) 존재하지 않는 space 토큰입니다. (가능한 키: xxs, xs, sm, md, lg, xl, xxl, 3xl)";
+  }
+  
+  @return map.get($size-palette, $key);
+}
+
+@function radius($level) {
+  $key: string.to-lower-case("#{$level}");
+  
+  @if not map.has-key($size-palette, $key) {
+    @error "❌ [Size Error]: '#{$level}'은(는) 존재하지 않는 radius 토큰입니다. (가능한 키: none, xs, sm, md, lg, xl, full)";
+  }
+  
+  @return map.get($size-palette, $key);
+}

@@ -1,0 +1,247 @@
+@use "sass:map";
+@use '../config' as *;
+@use '../mixins' as *;
+
+@mixin state-hover    { &:hover, &[data-state="hover"] { @content; } }
+@mixin state-focus    { &:focus-visible, &[data-state="focus"] { @content; } }
+@mixin state-active   { &:active, &[data-state="active"] { @content; } }
+@mixin state-disabled { &:disabled, &[data-state="disabled"] { @content; } }
+
+.#{$prefix}button {
+  --#{$prefix}button-bd: #{palette("base", "transparent")};
+  --#{$prefix}button-bg: #{palette("base", "transparent")};
+  --#{$prefix}button-fg: #{palette("blue", 500)};
+
+  /* ── Base ── */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: space("xs");
+  height: 40px;
+  padding: space("sm") space("md");
+  border: 1px solid var(--#{$prefix}button-bd);
+  border-radius: 8px;
+  background: var(--#{$prefix}button-bg);
+  color: var(--#{$prefix}button-fg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  // 앞서 발생했던 Safari 지원 경고가 여기 적용됩니다. (Autoprefixer가 있다면 그대로 유지)
+  user-select: none;
+  white-space: nowrap;
+  transition: background .12s, color .12s, border-color .12s;
+
+  @include state-focus {
+    outline: 2px solid #{palette("blue", 300)};
+    outline-offset: 2px;
+  }
+
+  @include state-hover    { --#{$prefix}button-bg: #{palette("blue", 50)}; --#{$prefix}button-fg: #{palette("blue", 600)}; }
+  @include state-focus    { --#{$prefix}button-bg: #{palette("blue", 50)}; --#{$prefix}button-fg: #{palette("blue", 500)}; }
+  @include state-active   { --#{$prefix}button-bg: #{palette("blue", 100)}; --#{$prefix}button-fg: #{palette("blue", 700)}; }
+  @include state-disabled { --#{$prefix}button-bg: #{palette("base", "transparent")}; --#{$prefix}button-fg: #{palette("gray", 400)}; cursor: not-allowed; }
+
+  /* Base - Size */
+  &--xs { height: 24px; padding: 4px 12px;  gap: 4px;  font-size: 12px; line-height: 16px; }
+  &--sm { height: 32px; padding: 8px 12px;  gap: 4px;  font-size: 12px; line-height: 16px; }
+  &--lg { height: 48px; padding: 12px 24px; gap: 8px;  font-size: 16px; line-height: 24px; }
+  &--xl { height: 56px; padding: 16px 24px; gap: 12px; font-size: 18px; line-height: 26px; }
+
+  /* Base - Utility */
+  &--sharp { border-radius: 0; }
+
+  /* Base - Filled */
+  &--filled {
+    --#{$prefix}button-bd: #{palette("base", "transparent")};
+    --#{$prefix}button-bg: #{palette("blue", 500)};
+    --#{$prefix}button-fg: #{palette("base", "white")};
+
+    @include state-hover    { --#{$prefix}button-bg: #{palette("blue", 600)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+    @include state-focus    { --#{$prefix}button-bg: #{palette("blue", 500)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+    @include state-active   { --#{$prefix}button-bg: #{palette("blue", 700)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+    @include state-disabled { --#{$prefix}button-bg: #{palette("gray", 200)}; --#{$prefix}button-fg: #{palette("gray", 400)}; }
+  }
+
+  /* Base - Outlined */
+  &--outlined {
+    --#{$prefix}button-bd: #{palette("blue", 500)};
+    --#{$prefix}button-bg: #{palette("base", "transparent")};
+    --#{$prefix}button-fg: #{palette("blue", 500)};
+
+    @include state-hover    { --#{$prefix}button-bd: #{palette("blue", 600)}; --#{$prefix}button-bg: #{palette("blue", 50)};  --#{$prefix}button-fg: #{palette("blue", 600)}; }
+    @include state-focus    { --#{$prefix}button-bd: #{palette("blue", 500)}; --#{$prefix}button-bg: #{palette("blue", 50)};  --#{$prefix}button-fg: #{palette("blue", 500)}; }
+    @include state-active   { --#{$prefix}button-bd: #{palette("blue", 700)}; --#{$prefix}button-bg: #{palette("blue", 100)}; --#{$prefix}button-fg: #{palette("blue", 700)}; }
+    @include state-disabled { --#{$prefix}button-bd: #{palette("gray", 200)}; --#{$prefix}button-bg: #{palette("base", "transparent")}; --#{$prefix}button-fg: #{palette("gray", 400)}; }
+  }
+
+  /* ── Secondary ── */
+  &--secondary {
+    --#{$prefix}button-fg: #{palette("orange", 700)};
+
+    @include state-hover    { --#{$prefix}button-bg: #{palette("orange", 50)};  --#{$prefix}button-fg: #{palette("orange", 700)}; }
+    @include state-focus    { --#{$prefix}button-bg: #{palette("orange", 50)};  --#{$prefix}button-fg: #{palette("orange", 700)}; }
+    @include state-active   { --#{$prefix}button-bg: #{palette("orange", 100)}; --#{$prefix}button-fg: #{palette("orange", 700)}; }
+    @include state-disabled { --#{$prefix}button-bg: #{palette("base", "transparent")};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+
+    &.#{$prefix}button {
+      /* Secondary - Filled */
+      &--filled {
+        --#{$prefix}button-bg: #{palette("orange", 500)};
+        --#{$prefix}button-fg: #{palette("base", "black")};
+
+        @include state-hover    { --#{$prefix}button-bg: #{palette("orange", 600)}; --#{$prefix}button-fg: #{palette("base", "black")}; }
+        @include state-focus    { --#{$prefix}button-bg: #{palette("orange", 500)}; --#{$prefix}button-fg: #{palette("base", "black")}; }
+        @include state-active   { --#{$prefix}button-bg: #{palette("orange", 700)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-disabled { --#{$prefix}button-bg: #{palette("gray", 200)};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+
+      /* Secondary - Outlined */
+      &--outlined {
+        --#{$prefix}button-bd: #{palette("orange", 700)};
+        --#{$prefix}button-fg: #{palette("orange", 700)};
+
+        @include state-hover    { --#{$prefix}button-bd: #{palette("orange", 700)}; --#{$prefix}button-bg: #{palette("orange", 50)};  --#{$prefix}button-fg: #{palette("orange", 700)}; }
+        @include state-focus    { --#{$prefix}button-bd: #{palette("orange", 700)}; --#{$prefix}button-bg: #{palette("orange", 50)};  --#{$prefix}button-fg: #{palette("orange", 700)}; }
+        @include state-active   { --#{$prefix}button-bd: #{palette("orange", 700)}; --#{$prefix}button-bg: #{palette("orange", 100)}; --#{$prefix}button-fg: #{palette("orange", 700)}; }
+        @include state-disabled { --#{$prefix}button-bd: #{palette("gray", 200)};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+    }
+  }
+
+  /* ── Success ── */
+  &--success {
+    --#{$prefix}button-fg: #{palette("green", 700)};
+
+    @include state-hover    { --#{$prefix}button-bg: #{palette("green", 50)};  --#{$prefix}button-fg: #{palette("green", 700)}; }
+    @include state-focus    { --#{$prefix}button-bg: #{palette("green", 50)};  --#{$prefix}button-fg: #{palette("green", 700)}; }
+    @include state-active   { --#{$prefix}button-bg: #{palette("green", 100)}; --#{$prefix}button-fg: #{palette("green", 700)}; }
+    @include state-disabled { --#{$prefix}button-bg: #{palette("base", "transparent")}; --#{$prefix}button-fg: #{palette("gray", 400)}; }
+
+    &.#{$prefix}button {
+      /* Success - Filled */
+      &--filled {
+        --#{$prefix}button-bg: #{palette("green", 500)};
+        --#{$prefix}button-fg: #{palette("base", "black")};
+
+        @include state-hover    { --#{$prefix}button-bg: #{palette("green", 600)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-focus    { --#{$prefix}button-bg: #{palette("green", 500)}; --#{$prefix}button-fg: #{palette("base", "black")}; }
+        @include state-active   { --#{$prefix}button-bg: #{palette("green", 700)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-disabled { --#{$prefix}button-bg: #{palette("gray", 200)};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+
+      /* Success - Outlined */
+      &--outlined {
+        --#{$prefix}button-bd: #{palette("green", 700)};
+        --#{$prefix}button-fg: #{palette("green", 700)};
+
+        @include state-hover    { --#{$prefix}button-bd: #{palette("green", 700)}; --#{$prefix}button-bg: #{palette("green", 50)};  --#{$prefix}button-fg: #{palette("green", 700)}; }
+        @include state-focus    { --#{$prefix}button-bd: #{palette("green", 700)}; --#{$prefix}button-bg: #{palette("green", 50)};  --#{$prefix}button-fg: #{palette("green", 700)}; }
+        @include state-active   { --#{$prefix}button-bd: #{palette("green", 700)}; --#{$prefix}button-bg: #{palette("green", 100)}; --#{$prefix}button-fg: #{palette("green", 700)}; }
+        @include state-disabled { --#{$prefix}button-bd: #{palette("gray", 200)};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+    }
+  }
+
+  /* ── Error ── */
+  &--error {
+    --#{$prefix}button-fg: #{palette("red", 500)};
+
+    @include state-hover    { --#{$prefix}button-bg: #{palette("red", 50)};  --#{$prefix}button-fg: #{palette("red", 600)}; }
+    @include state-focus    { --#{$prefix}button-bg: #{palette("red", 50)};  --#{$prefix}button-fg: #{palette("red", 500)}; }
+    @include state-active   { --#{$prefix}button-bg: #{palette("red", 100)}; --#{$prefix}button-fg: #{palette("red", 700)}; }
+    @include state-disabled { --#{$prefix}button-bg: #{palette("base", "transparent")}; --#{$prefix}button-fg: #{palette("gray", 400)}; }
+
+    &.#{$prefix}button {
+      /* Error - Filled */
+      &--filled {
+        --#{$prefix}button-bg: #{palette("red", 500)};
+        --#{$prefix}button-fg: #{palette("base", "white")};
+
+        @include state-hover    { --#{$prefix}button-bg: #{palette("red", 600)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-focus    { --#{$prefix}button-bg: #{palette("red", 500)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-active   { --#{$prefix}button-bg: #{palette("red", 700)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-disabled { --#{$prefix}button-bg: #{palette("gray", 200)};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+
+      /* Error - Outlined */
+      &--outlined {
+        --#{$prefix}button-bd: #{palette("red", 500)};
+        --#{$prefix}button-fg: #{palette("red", 500)};
+
+        @include state-hover    { --#{$prefix}button-bd: #{palette("red", 600)}; --#{$prefix}button-bg: #{palette("red", 50)};  --#{$prefix}button-fg: #{palette("red", 600)}; }
+        @include state-focus    { --#{$prefix}button-bd: #{palette("red", 500)}; --#{$prefix}button-bg: #{palette("red", 50)};  --#{$prefix}button-fg: #{palette("red", 500)}; }
+        @include state-active   { --#{$prefix}button-bd: #{palette("red", 700)}; --#{$prefix}button-bg: #{palette("red", 100)}; --#{$prefix}button-fg: #{palette("red", 700)}; } // 보간 오타 수정 완료
+        @include state-disabled { --#{$prefix}button-bd: #{palette("gray", 200)};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+    }
+  }
+
+  /* ── Warning ── */
+  &--warning {
+    --#{$prefix}button-fg: #{palette("yellow", 700)};
+
+    @include state-hover    { --#{$prefix}button-bg: #{palette("yellow", 50)};  --#{$prefix}button-fg: #{palette("yellow", 800)}; }
+    @include state-focus    { --#{$prefix}button-bg: #{palette("yellow", 50)};  --#{$prefix}button-fg: #{palette("yellow", 700)}; }
+    @include state-active   { --#{$prefix}button-bg: #{palette("yellow", 100)}; --#{$prefix}button-fg: #{palette("yellow", 800)}; }
+    @include state-disabled { --#{$prefix}button-bg: #{palette("base", "transparent")};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+
+    &.#{$prefix}button {
+      /* Warning - Filled */
+      &--filled {
+        --#{$prefix}button-bg: #{palette("yellow", 400)};
+        --#{$prefix}button-fg: #{palette("base", "black")};
+
+        @include state-hover    { --#{$prefix}button-bg: #{palette("yellow", 500)}; --#{$prefix}button-fg: #{palette("base", "black")}; }
+        @include state-focus    { --#{$prefix}button-bg: #{palette("yellow", 400)}; --#{$prefix}button-fg: #{palette("base", "black")}; }
+        @include state-active   { --#{$prefix}button-bg: #{palette("yellow", 600)}; --#{$prefix}button-fg: #{palette("base", "black")}; }
+        @include state-disabled { --#{$prefix}button-bg: #{palette("gray", 200)};   --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+
+      /* Warning - Outlined */
+      &--outlined {
+        --#{$prefix}button-bd: #{palette("yellow", 600)};
+        --#{$prefix}button-fg: #{palette("yellow", 700)};
+
+        @include state-hover    { --#{$prefix}button-bd: #{palette("yellow", 700)}; --#{$prefix}button-bg: #{palette("yellow", 50)};  --#{$prefix}button-fg: #{palette("yellow", 800)}; }
+        @include state-focus    { --#{$prefix}button-bd: #{palette("yellow", 600)}; --#{$prefix}button-bg: #{palette("yellow", 50)};  --#{$prefix}button-fg: #{palette("yellow", 700)}; }
+        @include state-active   { --#{$prefix}button-bd: #{palette("yellow", 800)}; --#{$prefix}button-bg: #{palette("yellow", 100)}; --#{$prefix}button-fg: #{palette("yellow", 800)}; }
+        @include state-disabled { --#{$prefix}button-bd: #{palette("gray", 200)};   --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+    }
+  }
+
+  /* ── Neutral ── */
+  &--neutral {
+    --#{$prefix}button-fg: #{palette("gray", 700)};
+
+    @include state-hover    { --#{$prefix}button-bg: #{palette("gray", 50)};  --#{$prefix}button-fg: #{palette("gray", 800)}; }
+    @include state-focus    { --#{$prefix}button-bg: #{palette("gray", 50)};  --#{$prefix}button-fg: #{palette("gray", 700)}; }
+    @include state-active   { --#{$prefix}button-bg: #{palette("gray", 100)}; --#{$prefix}button-fg: #{palette("gray", 900)}; }
+    @include state-disabled { --#{$prefix}button-bg: #{palette("base", "transparent")};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+
+    &.#{$prefix}button {
+      /* Neutral - Filled */
+      &--filled {
+        --#{$prefix}button-bg: #{palette("gray", 700)};
+        --#{$prefix}button-fg: #{palette("base", "white")};
+
+        @include state-hover    { --#{$prefix}button-bg: #{palette("gray", 800)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-focus    { --#{$prefix}button-bg: #{palette("gray", 700)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-active   { --#{$prefix}button-bg: #{palette("gray", 900)}; --#{$prefix}button-fg: #{palette("base", "white")}; }
+        @include state-disabled { --#{$prefix}button-bg: #{palette("gray", 200)};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+
+      /* Neutral - Outlined */
+      &--outlined {
+        --#{$prefix}button-bd: #{palette("gray", 300)};
+        --#{$prefix}button-fg: #{palette("gray", 700)};
+
+        @include state-hover    { --#{$prefix}button-bd: #{palette("gray", 400)}; --#{$prefix}button-bg: #{palette("gray", 50)};  --#{$prefix}button-fg: #{palette("gray", 800)}; }
+        @include state-focus    { --#{$prefix}button-bd: #{palette("gray", 300)}; --#{$prefix}button-bg: #{palette("gray", 50)};  --#{$prefix}button-fg: #{palette("gray", 700)}; }
+        @include state-active   { --#{$prefix}button-bd: #{palette("gray", 500)}; --#{$prefix}button-bg: #{palette("gray", 100)}; --#{$prefix}button-fg: #{palette("gray", 900)}; }
+        @include state-disabled { --#{$prefix}button-bd: #{palette("gray", 200)};  --#{$prefix}button-fg: #{palette("gray", 400)}; }
+      }
+    }
+  }
+}

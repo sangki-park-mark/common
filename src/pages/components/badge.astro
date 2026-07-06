@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Badge</span></p>
+    <h1 class="ds-page-title">Badge</h1>
+    <p class="ds-page-description">메인 아이콘, 텍스트, 프로필 등의 부모 요소와 결합하여 새로운 정보의 유무, 알림 개수, 혹은 실시간 상태를 작고 효율적인 형태로 시각화하여 사용자의 주의를 환기하는 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>

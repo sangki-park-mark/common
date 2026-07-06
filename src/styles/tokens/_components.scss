@@ -1,0 +1,61 @@
+$component-schema-light: (
+  "fg": (
+    "default":  palette("gray", 900),
+    "muted":    palette("gray", 700),
+    "subtle":   palette("gray", 500),
+    "disabled": palette("gray", 400),
+    "inverse":  palette("base", "white"),
+    "accent":   palette("blue", 500),
+    "success":  palette("green", 700),
+    "warning":  palette("yellow", 700),
+    "danger":   palette("red", 600)
+  ),
+  "bg": (
+    "surface":  palette("base", "white"),
+    "subtle":   palette("gray", 50),
+    "muted":    palette("gray", 100),
+    "inverse":  palette("gray", 900),
+    "accent":   palette("blue", 500),
+    "success":  palette("green", 500),
+    "warning":  palette("yellow", 400),
+    "danger":   palette("red", 500)
+  ),
+  "border": (
+    "default":  palette("gray", 200),
+    "subtle":   palette("gray", 100),
+    "strong":   palette("gray", 400),
+    "accent":   palette("blue", 500),
+    "focus":    palette("blue", 300)
+  )
+);
+
+$component-schema-dark: (
+  "fg": (
+    "default":  palette("gray", 50),
+    "muted":    palette("gray", 300),
+    "subtle":   palette("gray", 400),
+    "disabled": palette("gray", 600),
+    "inverse":  palette("gray", 900),
+    "accent":   palette("blue", 400),
+    "success":  palette("green", 500),
+    "warning":  palette("yellow", 500),
+    "danger":   palette("red", 500)
+  ),
+  "bg": (
+    "surface":  palette("gray", 900),
+    "subtle":   palette("gray", 800),
+    "muted":    palette("gray", 700),
+    "inverse":  palette("base", "white"),
+    "accent":   palette("blue", 600),
+    "success":  palette("green", 700),
+    "warning":  palette("yellow", 600),
+    "danger":   palette("red", 600)
+  ),
+  "border": (
+    "default":  palette("gray", 700),
+    "subtle":   palette("gray", 800),
+    "strong":   palette("gray", 500),
+    "accent":   palette("blue", 500),
+    "focus":    palette("blue", 400)
+  )
+);

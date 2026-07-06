@@ -1,0 +1,88 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Button</span></p>
+    <h1 class="ds-page-title">Button</h1>
+    <p class="ds-page-description">사용자가 클릭 또는 터치 동작을 통해 시스템에 특정 명령을 전달하거나, 양식 제출, 모달 열기, 페이지 이동 등의 대화형 액션(Action)을 명확한 시각적 단서와 함께 트리거하는 가장 핵심적인 인터랙션 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+    <section class="pg">
+      <div class="pg-top">
+        <div class="pg-stage"></div>
+        <aside class="pg-ctrl">
+          <div class="pg-ctrl-field">
+            <label for="pg-field-label">Color</label>
+            <select class="pg-field-options" data-key="color">
+              <option value="primary">Primary</option>
+              <option value="secondary">Secondary</option>
+              <option value="success">Success</option>
+              <option value="error">Error</option>
+              <option value="warning">Warning</option>
+              <option value="neutral">Neutral</option>
+            </select>
+          </div>
+          <div class="pg-ctrl-field">
+            <label for="pg-field-label">Variant</label>
+            <select class="pg-field-options" data-key="variant">
+              <option value="text">Text</option>
+              <option value="filled">Filled</option>
+              <option value="outlined">Outlined</option>
+            </select>
+          </div>
+          <div class="pg-ctrl-field">
+            <label for="pg-field-label">Size</label>
+            <select class="pg-field-options" data-key="size">
+              <option value="xs">Extra Samll</option>
+              <option value="sm">Small</option>
+              <option value="md">Medium</option>
+              <option value="lg">Large</option>
+              <option value="xl">Extra Large</option>
+            </select>
+          </div>
+          <div class="pg-ctrl-field">
+            <label for="pg-field-label">State</label>
+            <select class="pg-field-options" data-key="state">
+              <option value="default">Default</option>
+              <option value="hover">Hover</option>
+              <option value="focus">Focus</option>
+              <option value="active">Active</option>
+              <option value="disabled">Disabled</option>
+            </select>
+          </div>
+        </aside>
+      </div>
+      <div class="pg-snippet"></div>
+    </section>
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+  <script is:inline src="/js/pg.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      new ComponentPlayground({
+        prefix: 'ds-button',
+        defaultState: { 
+          color: 'primary', 
+          variant: 'text', 
+          size: 'md', 
+          state: 'default', 
+          sharp: false, 
+          label: 'Button' 
+        },
+        renderTemplate: ({ cls, dataState, disabledAttr, label }) => {
+          return `<button class="${cls}"${dataState}${disabledAttr}>${label}</button>`;
+        }
+      })
+    });
+  </script>
+</fragment>

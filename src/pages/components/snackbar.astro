@@ -1,0 +1,22 @@
+---
+import DefaultLayout from '@layouts/DefaultLayout.astro';
+import dsStyle from '@styles/ds.scss?url';
+---
+
+<fragment slot="resources-head">
+  <link rel="stylesheet" href={dsStyle} />
+</fragment>
+
+<DefaultLayout>
+  <header class="ds-page-header">
+    <p class="ds-page-breadcrumb"><span>컴포넌트</span> &gt; <span class="ds-current">Snackbar</span></p>
+    <h1 class="ds-page-title">Snackbar</h1>
+    <p class="ds-page-description">사용자의 작업이나 시스템의 상태 변화에 대한 피드백 메시지를 화면 하단이나 모서리에 가볍게 오버레이하여 전달하고, 화면의 흐름을 방해하지 않으면서 일정 시간 후 자동으로 사라지거나 선택적인 취소 액션을 제공하는 일시적 알림 요소입니다.</p>
+  </header>
+
+  <div class="ds-page-body">
+  </div>
+</DefaultLayout>
+
+<fragment slot="resources-body">
+</fragment>
